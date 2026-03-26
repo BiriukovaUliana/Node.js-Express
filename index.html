@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстр вітрових турбін</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Реєстр вітрових турбін</h1>
+        
+        <section class="form-section">
+            <h2>Додати нову турбіну</h2>
+            <form id="turbineForm">
+                <input type="text" name="name" placeholder="Назва турбіни" required>
+                
+                <select name="type" required>
+                    <option value="" disabled selected>Оберіть тип турбіни</option>
+                    <option value="horizontal">Горизонтальна</option>
+                    <option value="vertical">Вертикальна</option>
+                </select>
+
+                <input type="text" name="coords" placeholder="Координати (напр. 46.67, 31.18)" required>
+                <input type="number" name="power" placeholder="Потужність (кВт)" required min="0">
+                <input type="number" name="count" placeholder="Кількість лопатей" required min="1">
+                <input type="number" name="height" placeholder="Висота щогли (м)" required min="1">
+                <input type="number" name="diameter" placeholder="Діаметр ротора (м)" required min="1">
+                
+                <button type="submit" class="btn-submit">Зареєструвати об'єкт</button>
+            </form>
+        </section>
+
+        <section class="chart-section">
+            <h2>Розподіл потужності</h2>
+            <div style="position: relative; height:300px;">
+                <canvas id="powerChart"></canvas>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <h2>Список об'єктів</h2>
+            <div id="turbinesList"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
